@@ -1,0 +1,112 @@
+{
+  "name": "My workflow 5",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "37f8bf51-5353-496a-b93a-4621845a15c6",
+      "name": "When chat message received",
+      "webhookId": "c8e779da-a32f-4061-a2ba-5164c9b1ee79"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "={{ $json.chatInput }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "efef939a-6e63-47c3-8eed-a3d2a874035c",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "kwyoVGSzVKYk0ueW",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "52d4d12c-c607-480e-ad50-86782710fbdc",
+              "name": "OpenAI's Response",
+              "value": "={{ $json.output[0].content }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        544,
+        16
+      ],
+      "id": "a168302b-0519-4332-89bc-e672b8319cdf",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "44258c65-6961-4138-a087-823847770e80",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9f6023577a2de4f8dec83b04e9c5685998dc18ec359ad0ac884168715c726bfb"
+  },
+  "id": "9moBk52gLENu7Y56",
+  "tags": []
+}
